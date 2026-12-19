@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>FeedTown Charter: What We Promise</title>
+<style>
+  :root {
+    --ink: #1d1b18;
+    --muted: #6b655c;
+    --paper: #faf7f1;
+    --line: #e4ddd0;
+    --accent: #c2410c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 18px/1.65 Georgia, "Times New Roman", serif;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  .brand {
+    font: 800 22px/1 system-ui, sans-serif;
+    letter-spacing: -.02em;
+    margin: 0 0 32px;
+  }
+  .brand span { color: var(--accent); }
+  .back {
+    display: inline-block;
+    font: 600 14px/1 system-ui, sans-serif;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 24px;
+  }
+  .back:hover { color: var(--accent); }
+  .draft {
+    display: inline-block;
+    font: 600 12px/1 system-ui, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 6px 12px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 44px;
+    line-height: 1.1;
+    margin: 0 0 16px;
+  }
+  .lede {
+    font-size: 21px;
+    color: var(--muted);
+    margin: 0 0 48px;
+  }
+  h2 {
+    font: 700 13px/1 system-ui, sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 56px 0 8px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  ol.promises {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: p;
+  }
+  ol.promises > li {
+    counter-increment: p;
+    position: relative;
+    padding: 24px 0 24px 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  ol.promises > li::before {
+    content: counter(p);
+    position: absolute;
+    left: 0;
+    top: 22px;
+    font: 700 28px/1 system-ui, sans-serif;
+    color: var(--accent);
+  }
+  h3 {
+    font-size: 23px;
+    margin: 0 0 8px;
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li li, ul li { margin-bottom: 6px; }
+  .never {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 12px;
+    padding: 32px;
+    margin-top: 16px;
+  }
+  .never h2 {
+    color: #d6cfc2;
+    border: 0;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+  .never ul { list-style: none; padding: 0; margin: 0; }
+  .never li {
+    padding: 10px 0 10px 32px;
+    position: relative;
+    border-top: 1px solid #3a3631;
+  }
+  .never li:first-child { border-top: 0; }
+  .never li::before {
+    content: "\2715";
+    position: absolute;
+    left: 0;
+    color: #fb923c;
+    font-family: system-ui, sans-serif;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 16px/1.5 system-ui, sans-serif;
+    margin-top: 16px;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .note {
+    font: 15px/1.6 system-ui, sans-serif;
+    color: var(--muted);
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <a class="back" href="index.html">&larr; Back to FeedTown</a>
+  <div class="brand">Feed<span>Town</span></div>
+
+  <span class="draft">Draft v0.1 &middot; December 2026</span>
+
+  <h1>What we promise you</h1>
+  <p class="lede">
+    You make the videos. You build the audience. You should own both.
+    This charter sets out what FeedTown will do, what we will never do,
+    and how we make money without selling you out.
+  </p>
+
+  <h2>Our promises</h2>
+  <ol class="promises">
+
+    <li>
+      <h3>Your work stays yours.</h3>
+      <p>
+        You keep full ownership of everything you post. You give us
+        permission only to store, show and deliver your content on our
+        platform, and that permission ends when you delete it.
+      </p>
+    </li>
+
+    <li>
+      <h3>Your content never trains AI.</h3>
+      <p>
+        We will not use your videos, voice, face, captions or comments to
+        train AI models. We will not sell or license them to anyone who does.
+      </p>
+      <ul>
+        <li>We block known AI scrapers and mark every page as off-limits for AI training.</li>
+        <li>
+          We may use automated tools for safety, such as catching spam or
+          illegal content. Those tools are never used to build generative AI
+          from your work.
+        </li>
+      </ul>
+    </li>
+
+    <li>
+      <h3>You can leave with everything.</h3>
+      <p>
+        Download all your videos, captions, comments and follower list at
+        any time, in standard formats. When you delete something, it's gone
+        from our servers within 30 days, backups included.
+      </p>
+    </li>
+
+    <li>
+      <h3>You control your feed.</h3>
+      <p>
+        You can always switch to a feed of just the people you follow,
+        newest first. When we recommend a video, you can see why in plain
+        words, and you can turn recommendations off.
+      </p>
+    </li>
+
+    <li>
+      <h3>We don't watch you.</h3>
+      <p>
+        We don't sell your data. We don't follow you around the internet.
+        We collect only what we need to run the service, and we publish a
+        list of exactly what that is.
+      </p>
+    </li>
+
+    <li>
+      <h3>Creators get paid fairly, in the open.</h3>
+      <p>
+        We publish what share of the money creators earn and what share we
+        keep. Changes to those numbers come with at least 90 days' notice.
+      </p>
+    </li>
+
+    <li>
+      <h3>Safety with real people behind it.</h3>
+      <p>
+        Our rules are written in plain language. If we remove your content
+        or suspend your account, we tell you which rule was broken, and a
+        human reviews your appeal.
+      </p>
+    </li>
+
+    <li>
+      <h3>These promises can only get stronger.</h3>
+      <p>
+        We can add to this charter, but we will never weaken it for content
+        you've already posted. Any change goes public with at least 90
+        days' notice and a plain-language explanation of what changed and why.
+      </p>
+    </li>
+
+  </ol>
+
+  <div class="never">
+    <h2>What we will never do</h2>
+    <ul>
+      <li>Train AI on your content, or sell it to companies that do</li>
+      <li>Sell your personal data</li>
+      <li>Track you across other websites and apps</li>
+      <li>Hold your content hostage when you want to leave</li>
+      <li>Quietly change these promises</li>
+    </ul>
+  </div>
+
+  <h2>How we make money</h2>
+  <p>
+    A free service still has to pay for servers, moderators and staff.
+    Here is how we'll do it without breaking the promises above.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Source</th><th>How it works</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Membership</strong></td>
+        <td>An optional paid plan: no ads, plus extra features. The free plan stays fully usable.</td>
+      </tr>
+      <tr>
+        <td><strong>Creator earnings</strong></td>
+        <td>When fans tip or subscribe to a creator, we keep a small, published share. We earn when creators earn.</td>
+      </tr>
+      <tr>
+        <td><strong>Contextual ads</strong></td>
+        <td>Ads matched to what a video is about, never to who is watching it. No personal profiling.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">
+    This is a working draft of FeedTown's founding principles. Before
+    launch, a lawyer needs to turn it into binding Terms of Service and a
+    Privacy Policy that match these promises word for word.
+  </p>
+
+</main>
+</body>
+</html>

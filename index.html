@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noai, noimageai">
+<meta name="theme-color" content="#121110">
+<title>FeedTown</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f97316'/%3E%3Cpath d='M7 15 16 8l9 7v10H7z' fill='%231d1b18'/%3E%3Cpath d='M14 14.5v7l5.5-3.5z' fill='%23f97316'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- ================= SIDEBAR (tablet and desktop) ================= -->
+  <aside class="sidebar">
+    <a class="logo" href="#/foryou" aria-label="FeedTown home">
+      <span class="logo-mark" data-icon="logo"></span>
+      <span class="brand">Feed<span>Town</span></span>
+    </a>
+
+    <form class="side-search" id="side-search" role="search">
+      <i data-icon="search"></i>
+      <input type="search" placeholder="Search" aria-label="Search FeedTown">
+    </form>
+
+    <nav class="side-nav">
+      <a href="#/foryou" data-nav="foryou" data-rec-only><i data-icon="home"></i><span>For You</span></a>
+      <a href="#/following" data-nav="following"><i data-icon="users"></i><span>Following</span></a>
+      <a href="#/explore" data-nav="explore"><i data-icon="compass"></i><span>Explore</span></a>
+      <a href="#/upload" data-nav="upload"><i data-icon="plusSquare"></i><span>Upload</span></a>
+      <a href="#/inbox" data-nav="inbox"><i data-icon="inbox"></i><span>Inbox</span><b class="badge hidden" data-inbox-badge></b></a>
+      <a href="#/profile" data-nav="profile"><span class="avatar xs" data-me-avatar></span><span>Profile</span></a>
+    </nav>
+
+    <div class="side-section">
+      <h4>Following accounts</h4>
+      <div id="side-following"></div>
+    </div>
+
+    <footer class="side-foot">
+      <a href="charter.html">Our promises</a>
+      <a href="#/settings">Settings</a>
+      <p><i data-icon="shield"></i> Your videos never train AI.</p>
+      <p>&copy; 2026 FeedTown</p>
+    </footer>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <!-- Feed: For You, Following, and watching from a grid -->
+    <section class="view view-feed" id="view-feed">
+      <header class="feed-head">
+        <button class="head-btn hidden" id="watch-back" aria-label="Back"><i data-icon="back"></i></button>
+        <span class="head-spacer" id="head-spacer"></span>
+        <nav class="feed-tabs" id="feed-tabs">
+          <a href="#/following" data-tab="following">Following</a>
+          <a href="#/foryou" data-tab="foryou" data-rec-only>For You</a>
+        </nav>
+        <a class="head-btn" href="#/explore" aria-label="Search"><i data-icon="search"></i></a>
+      </header>
+
+      <div class="feed" id="feed"></div>
+
+      <div class="feed-arrows">
+        <button id="feed-up" aria-label="Previous video"><i data-icon="up"></i></button>
+        <button id="feed-down" aria-label="Next video"><i data-icon="down"></i></button>
+      </div>
+
+      <div class="feed-empty hidden" id="feed-empty">
+        <i data-icon="users"></i>
+        <h2>Your Following feed is empty</h2>
+        <p>It shows only people you follow, newest first. Find some creators or post your first video.</p>
+        <a class="btn" href="#/explore">Explore creators</a>
+      </div>
+    </section>
+
+    <!-- Explore -->
+    <section class="view view-page hidden" id="view-explore">
+      <header class="page-head">
+        <form class="page-search" id="explore-search" role="search">
+          <i data-icon="search"></i>
+          <input type="search" id="explore-input" placeholder="Search creators and videos" aria-label="Search">
+        </form>
+      </header>
+      <div class="page-body wide">
+        <h2 class="section-title">Creators</h2>
+        <div class="creator-cards" id="explore-creators"></div>
+        <h2 class="section-title">Videos</h2>
+        <div class="grid" id="explore-grid"></div>
+        <p class="empty-note hidden" id="explore-empty">Nothing matches that search.</p>
+      </div>
+    </section>
+
+    <!-- Upload -->
+    <section class="view view-page hidden" id="view-upload">
+      <header class="page-head"><h1>Upload video</h1></header>
+      <div class="page-body">
+        <div class="upload">
+          <label class="drop" id="drop">
+            <input type="file" id="file-input" accept="video/*" hidden>
+            <div class="drop-inner" id="drop-inner">
+              <i data-icon="upload"></i>
+              <strong>Select a video to upload</strong>
+              <span>Or drag and drop it here</span>
+              <span class="small">MP4 or WebM &middot; up to 3 minutes &middot; up to 200 MB</span>
+              <span class="btn">Select file</span>
+            </div>
+            <video id="preview" class="hidden" playsinline muted loop></video>
+          </label>
+
+          <div class="upload-form">
+            <label class="field">
+              <span>Caption <em id="caption-count">0/300</em></span>
+              <textarea id="caption" maxlength="300" rows="4" placeholder="What's this video about?"></textarea>
+            </label>
+            <div class="pledge">
+              <i data-icon="shield"></i>
+              <p><strong>You keep ownership.</strong> FeedTown will never train AI on this video or sell it to anyone who does. You can download or delete it any time.</p>
+            </div>
+            <div class="upload-actions">
+              <button class="btn ghost" id="discard-btn" type="button">Discard</button>
+              <button class="btn" id="post-btn" type="button" disabled>Post</button>
+            </div>
+            <p class="small muted">Prototype: videos are saved only in this browser, on this device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inbox -->
+    <section class="view view-page hidden" id="view-inbox">
+      <header class="page-head"><h1>Inbox</h1></header>
+      <div class="page-body">
+        <h2 class="section-title">Activity</h2>
+        <ul class="notes" id="notes"></ul>
+      </div>
+    </section>
+
+    <!-- Profile (yours or a creator's) -->
+    <section class="view view-page hidden" id="view-profile">
+      <header class="page-head profile-head">
+        <button class="head-btn dark" id="profile-back" aria-label="Back"><i data-icon="back"></i></button>
+        <h1 id="profile-title"></h1>
+        <a class="head-btn dark" href="#/settings" id="profile-settings" aria-label="Settings"><i data-icon="settings"></i></a>
+      </header>
+      <div class="page-body wide">
+        <div class="profile-top">
+          <span class="avatar xl" id="profile-avatar"></span>
+          <div class="profile-id">
+            <h2 id="profile-name"></h2>
+            <p class="muted" id="profile-handle"></p>
+            <div class="profile-buttons" id="profile-buttons"></div>
+          </div>
+        </div>
+        <div class="profile-stats" id="profile-stats"></div>
+        <p class="profile-bio" id="profile-bio"></p>
+        <nav class="profile-tabs" id="profile-tabs"></nav>
+        <div class="grid" id="profile-grid"></div>
+        <p class="empty-note hidden" id="profile-empty"></p>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view view-page hidden" id="view-settings">
+      <header class="page-head profile-head">
+        <a class="head-btn dark" href="#/profile" aria-label="Back to profile"><i data-icon="back"></i></a>
+        <h1>Settings and privacy</h1>
+        <span class="head-spacer"></span>
+      </header>
+      <div class="page-body">
+        <h2 class="section-title">Profile</h2>
+        <div class="card">
+          <label class="card-row field-row">
+            <div><strong>Display name</strong><span>Your @handle is made from this.</span></div>
+            <input id="name-input" maxlength="24" autocomplete="off">
+          </label>
+        </div>
+
+        <h2 class="section-title">Your feed</h2>
+        <div class="card">
+          <label class="card-row">
+            <div>
+              <strong>Recommendations</strong>
+              <span>Show the For You feed. Turn off for a feed of only people you follow, newest first.</span>
+            </div>
+            <input type="checkbox" id="rec-toggle" class="switch">
+          </label>
+        </div>
+
+        <h2 class="section-title">Your data</h2>
+        <div class="card">
+          <button class="card-row" id="export-btn">
+            <div><strong>Download everything</strong><span>Your videos, captions, comments, likes, saves and follows.</span></div>
+            <i data-icon="download"></i>
+          </button>
+          <a class="card-row" href="charter.html">
+            <div><strong>Our promises</strong><span>What FeedTown will and will never do with your work.</span></div>
+            <i data-icon="chevron"></i>
+          </a>
+          <button class="card-row danger" id="reset-btn">
+            <div><strong>Delete all my data</strong><span>Removes your videos, likes, comments and settings from this device.</span></div>
+            <i data-icon="trash"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= TAB BAR (phones) ================= -->
+  <nav class="tabbar">
+    <a href="#/foryou" data-tab-nav="home"><i data-icon="home"></i><span>Home</span></a>
+    <a href="#/explore" data-tab-nav="explore"><i data-icon="compass"></i><span>Explore</span></a>
+    <a href="#/upload" data-tab-nav="upload" class="tab-post" aria-label="Upload"><span><i data-icon="plus"></i></span></a>
+    <a href="#/inbox" data-tab-nav="inbox"><i data-icon="inbox"></i><span>Inbox</span><b class="badge hidden" data-inbox-badge></b></a>
+    <a href="#/profile" data-tab-nav="profile"><i data-icon="user"></i><span>Profile</span></a>
+  </nav>
+</div>
+
+<!-- ================= SHEETS ================= -->
+<div class="sheet-backdrop hidden" id="sheet-backdrop"></div>
+
+<aside class="sheet hidden" id="comments-sheet" aria-label="Comments">
+  <header class="sheet-head">
+    <strong id="comments-title">Comments</strong>
+    <button class="head-btn dark" data-close-sheet aria-label="Close"><i data-icon="close"></i></button>
+  </header>
+  <ul class="comments" id="comments-list"></ul>
+  <form class="comment-form" id="comment-form">
+    <span class="avatar sm" data-me-avatar></span>
+    <input id="comment-input" maxlength="300" placeholder="Add a comment..." autocomplete="off">
+    <button class="send" type="submit" aria-label="Post comment"><i data-icon="send"></i></button>
+  </form>
+</aside>
+
+<aside class="sheet hidden" id="why-sheet" aria-label="Why you're seeing this">
+  <header class="sheet-head">
+    <strong>Why you're seeing this</strong>
+    <button class="head-btn dark" data-close-sheet aria-label="Close"><i data-icon="close"></i></button>
+  </header>
+  <ul class="why-list" id="why-list"></ul>
+  <p class="why-foot">FeedTown recommends videos using only what you do here: who you follow and what you like. We don't track you anywhere else. You can turn recommendations off in <a href="#/settings">Settings</a>.</p>
+</aside>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
