@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noai, noimageai">
+<meta name="theme-color" content="#1d1b18">
+<title>FeedTown</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ FEED ============ -->
+  <section class="view view-feed" id="view-feed">
+    <header class="feed-top">
+      <div class="brand">Feed<span>Town</span></div>
+      <nav class="feed-tabs" role="tablist">
+        <button class="tab active" data-feed="following" role="tab">Following</button>
+        <button class="tab" data-feed="recommended" role="tab">For you</button>
+      </nav>
+      <button class="icon-btn sound-btn" id="sound-btn" aria-label="Turn sound on" title="Sound">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="mute-x" d="M16 9l5 6M21 9l-5 6"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
+    </header>
+
+    <div class="feed" id="feed"></div>
+
+    <div class="feed-empty hidden" id="feed-empty">
+      <h2 id="feed-empty-title">Nothing here yet</h2>
+      <p id="feed-empty-text"></p>
+      <button class="btn" id="feed-empty-btn">Find people to follow</button>
+    </div>
+  </section>
+
+  <!-- ============ UPLOAD ============ -->
+  <section class="view view-upload hidden" id="view-upload">
+    <header class="page-top"><h1>Post a video</h1></header>
+    <div class="page">
+      <label class="drop" id="drop">
+        <input type="file" id="file-input" accept="video/*" hidden>
+        <div class="drop-inner" id="drop-inner">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+          <strong>Choose a video</strong>
+          <span>Up to 3 minutes, 200 MB</span>
+        </div>
+        <video id="preview" class="hidden" playsinline muted loop></video>
+      </label>
+
+      <label class="field">
+        <span>Caption</span>
+        <textarea id="caption" maxlength="300" rows="3" placeholder="What's this video about?"></textarea>
+      </label>
+
+      <div class="pledge">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <p><strong>You keep ownership.</strong> FeedTown will never train AI on this video or sell it to anyone who does.</p>
+      </div>
+
+      <button class="btn btn-full" id="post-btn" disabled>Post</button>
+      <p class="hint">Prototype: your videos are saved only in this browser, on this device.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section class="view view-profile hidden" id="view-profile">
+    <header class="page-top"><h1>You</h1></header>
+    <div class="page">
+      <div class="me">
+        <div class="avatar big" id="me-avatar"></div>
+        <div class="me-info">
+          <input id="me-name" class="name-input" maxlength="24" aria-label="Your display name">
+          <span class="muted" id="me-handle"></span>
+        </div>
+      </div>
+      <div class="stats">
+        <div><strong id="stat-posts">0</strong><span>Videos</span></div>
+        <div><strong id="stat-following">0</strong><span>Following</span></div>
+        <div><strong id="stat-likes">0</strong><span>Likes received</span></div>
+      </div>
+
+      <h2 class="section-title">Your videos</h2>
+      <div class="grid" id="my-grid"></div>
+      <p class="muted center hidden" id="my-empty">You haven't posted anything yet.</p>
+
+      <h2 class="section-title">Creators</h2>
+      <div class="creators" id="creators"></div>
+
+      <h2 class="section-title">Your controls</h2>
+      <div class="settings">
+        <label class="toggle-row">
+          <div>
+            <strong>Recommendations</strong>
+            <span>Show the "For you" feed. Turn off for a feed of only the people you follow.</span>
+          </div>
+          <input type="checkbox" id="rec-toggle" class="switch">
+        </label>
+        <button class="row-btn" id="export-btn">
+          <div>
+            <strong>Download everything</strong>
+            <span>Your videos, captions, comments and follows. Take them anywhere.</span>
+          </div>
+          <svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
+        </button>
+        <a class="row-btn" href="charter.html">
+          <div>
+            <strong>Our promises</strong>
+            <span>What FeedTown will and will never do with your work.</span>
+          </div>
+          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <button class="row-btn danger" id="reset-btn">
+          <div>
+            <strong>Delete all my data</strong>
+            <span>Removes your videos, likes, comments and settings from this device.</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="feed">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
+      <span>Town</span>
+    </button>
+    <button class="nav-btn nav-post" data-view="upload" aria-label="Post a video">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="nav-btn" data-view="profile">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg>
+      <span>You</span>
+    </button>
+  </nav>
+
+  <!-- ============ COMMENTS SHEET ============ -->
+  <div class="sheet-backdrop hidden" id="sheet-backdrop"></div>
+  <aside class="sheet hidden" id="comments-sheet" aria-label="Comments">
+    <header class="sheet-top">
+      <strong id="comments-title">Comments</strong>
+      <button class="icon-btn" data-close-sheet aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <ul class="comments" id="comments-list"></ul>
+    <form class="comment-form" id="comment-form">
+      <input id="comment-input" maxlength="300" placeholder="Add a comment" autocomplete="off">
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </aside>
+
+  <!-- ============ WHY SHEET ============ -->
+  <aside class="sheet hidden" id="why-sheet" aria-label="Why you're seeing this">
+    <header class="sheet-top">
+      <strong>Why you're seeing this</strong>
+      <button class="icon-btn" data-close-sheet aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <ul class="why-list" id="why-list"></ul>
+    <p class="why-foot">FeedTown recommends videos using only what you do here: who you follow and what you like. We don't track you anywhere else. You can turn recommendations off under <strong>You &rarr; Your controls</strong>.</p>
+  </aside>
+
+  <div class="toast hidden" id="toast"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
